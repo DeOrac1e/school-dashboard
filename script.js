@@ -9,6 +9,20 @@ dateEl.textContent = now.toLocaleDateString('en-GB', {
 }) + ' · Term 2, Week 11';
 
 
+/* ------------------------------- Theme toggle ------------------------------- */
+if (!document.documentElement.getAttribute('data-theme')) {
+  document.documentElement.setAttribute('data-theme', 'light');
+}
+
+const themeToggle = document.getElementById('theme-toggle');
+themeToggle.addEventListener('click', () => {
+  const currentTheme = document.documentElement.getAttribute('data-theme');
+  const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', newTheme);
+  themeToggle.textContent = newTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+});
+
+
 /* ── Active nav ── */
 document.querySelectorAll('.nav-item').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -60,11 +74,11 @@ requestAnimationFrame(() => {
 
 /* ── Student data ── */
 const students = [
-  { initials: 'AO', name: 'Amara Okonkwo',  cls: 'Year 3B', status: 'present', bg: '#E1F5EE', fg: '#0F6E56' },
-  { initials: 'KB', name: 'Kofi Boateng',   cls: 'Year 4A', status: 'absent',  bg: '#EEEDFE', fg: '#534AB7' },
-  { initials: 'ZI', name: 'Zara Ibrahim',   cls: 'Year 2C', status: 'late',    bg: '#FBEAF0', fg: '#993556' },
-  { initials: 'TE', name: 'Tunde Eze',      cls: 'Year 5B', status: 'present', bg: '#FAEEDA', fg: '#854F0B' },
-  { initials: 'NA', name: 'Ngozi Adamu',    cls: 'Year 1A', status: 'present', bg: '#E6F1FB', fg: '#185FA5' },
+  { initials: 'AO', name: 'Amara Okonkwo', cls: 'Year 3B', status: 'present', bg: '#E1F5EE', fg: '#0F6E56' },
+  { initials: 'KB', name: 'Kofi Boateng', cls: 'Year 4A', status: 'absent', bg: '#EEEDFE', fg: '#534AB7' },
+  { initials: 'ZI', name: 'Zara Ibrahim', cls: 'Year 2C', status: 'late', bg: '#FBEAF0', fg: '#993556' },
+  { initials: 'TE', name: 'Tunde Eze', cls: 'Year 5B', status: 'present', bg: '#FAEEDA', fg: '#854F0B' },
+  { initials: 'NA', name: 'Ngozi Adamu', cls: 'Year 1A', status: 'present', bg: '#E6F1FB', fg: '#185FA5' },
 ];
 
 const studentListEl = document.getElementById('student-list');
@@ -87,11 +101,11 @@ students.forEach(s => {
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 
 const schedule = [
-  ['math',    'english', 'break', 'science'],
-  ['english', 'math',    'break', 'art'],
-  ['pe',      'english', 'break', 'math'],
-  ['science', 'math',    'break', 'english'],
-  ['art',     'pe',      'break', 'english'],
+  ['math', 'english', 'break', 'science'],
+  ['english', 'math', 'break', 'art'],
+  ['pe', 'english', 'break', 'math'],
+  ['science', 'math', 'break', 'english'],
+  ['art', 'pe', 'break', 'english'],
 ];
 
 const slotLabels = {
@@ -118,8 +132,8 @@ days.forEach((day, i) => {
 /* ── Announcements data ── */
 const announcements = [
   { tag: 'urgent', label: 'Urgent', title: 'Year 4 trip consent forms due', sub: 'Deadline: Wed 9 April' },
-  { tag: 'event',  label: 'Event',  title: 'Inter-house sports day',         sub: 'Friday 11 April · School field' },
-  { tag: 'info',   label: 'Info',   title: 'Term 3 fee payment open',        sub: 'Portal live from 10 April' },
+  { tag: 'event', label: 'Event', title: 'Inter-house sports day', sub: 'Friday 11 April · School field' },
+  { tag: 'info', label: 'Info', title: 'Term 3 fee payment open', sub: 'Portal live from 10 April' },
 ];
 
 const announceEl = document.getElementById('announce-list');
