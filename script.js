@@ -1,4 +1,4 @@
-/* ── Date ── */
+/* ================================== Date ====================================== */
 const dateEl = document.getElementById('today-date');
 const now = new Date();
 dateEl.textContent = now.toLocaleDateString('en-GB', {
@@ -10,20 +10,24 @@ dateEl.textContent = now.toLocaleDateString('en-GB', {
 
 
 /* ------------------------------- Theme toggle ------------------------------- */
-if (!document.documentElement.getAttribute('data-theme')) {
-  document.documentElement.setAttribute('data-theme', 'light');
-}
 
 const themeToggle = document.getElementById('theme-toggle');
+
+// Get saved theme from localStorage or default to 'dark'
+const savedTheme = localStorage.getItem('theme') || 'dark';
+document.documentElement.setAttribute('data-theme', savedTheme);
+themeToggle.textContent = savedTheme === 'dark' ? 'Dark Mode' : 'Light Mode';
+
 themeToggle.addEventListener('click', () => {
   const currentTheme = document.documentElement.getAttribute('data-theme');
   const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', newTheme);
-  themeToggle.textContent = newTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+  localStorage.setItem('theme', newTheme);
+  themeToggle.textContent = newTheme === 'dark' ? 'Dark Mode' : 'Light Mode';
 });
 
 
-/* ── Active nav ── */
+/* ------------------------------------- Active nav ------------------------------------- */
 document.querySelectorAll('.nav-item').forEach(btn => {
   btn.addEventListener('click', () => {
     document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
@@ -32,7 +36,7 @@ document.querySelectorAll('.nav-item').forEach(btn => {
 });
 
 
-/* ── Notification dot toggle ── */
+/* ------------------------------------- Notification dot toggle ------------------------------------- */
 const notifBtn = document.getElementById('notif-btn');
 const notifDot = document.getElementById('notif-dot');
 notifBtn.addEventListener('click', () => {
@@ -40,7 +44,7 @@ notifBtn.addEventListener('click', () => {
 });
 
 
-/* ── Attendance data ── */
+/* ------------------------------------- Attendance data ------------------------------------- */
 const attendanceData = [
   { label: 'Year 1', pct: 97 },
   { label: 'Year 2', pct: 91 },
@@ -64,7 +68,7 @@ attendanceData.forEach(({ label, pct }) => {
     </div>`;
 });
 
-/* Animate bars on load */
+/* ------------------------------------- Animate bars on load ------------------------------------- */
 requestAnimationFrame(() => {
   document.querySelectorAll('.att-fill').forEach(el => {
     el.style.width = el.dataset.target + '%';
@@ -72,13 +76,13 @@ requestAnimationFrame(() => {
 });
 
 
-/* ── Student data ── */
+/* ------------------------------------- Student data ------------------------------------- */
 const students = [
-  { initials: 'AO', name: 'Amara Okonkwo', cls: 'Year 3B', status: 'present', bg: '#E1F5EE', fg: '#0F6E56' },
-  { initials: 'KB', name: 'Kofi Boateng', cls: 'Year 4A', status: 'absent', bg: '#EEEDFE', fg: '#534AB7' },
-  { initials: 'ZI', name: 'Zara Ibrahim', cls: 'Year 2C', status: 'late', bg: '#FBEAF0', fg: '#993556' },
-  { initials: 'TE', name: 'Tunde Eze', cls: 'Year 5B', status: 'present', bg: '#FAEEDA', fg: '#854F0B' },
-  { initials: 'NA', name: 'Ngozi Adamu', cls: 'Year 1A', status: 'present', bg: '#E6F1FB', fg: '#185FA5' },
+  { initials: 'SA', name: 'Samson Anthony', cls: 'Year 3B', status: 'present', bg: '#E1F5EE', fg: '#0F6E56' },
+  { initials: 'EA', name: 'Emmanuel Agba', cls: 'Year 4A', status: 'absent', bg: '#EEEDFE', fg: '#534AB7' },
+  { initials: 'RR', name: 'Reuben Robinson', cls: 'Year 2C', status: 'late', bg: '#FBEAF0', fg: '#993556' },
+  { initials: 'SV', name: 'Samson Victor', cls: 'Year 5B', status: 'present', bg: '#FAEEDA', fg: '#854F0B' },
+  { initials: 'SS', name: 'Sammy Stixx', cls: 'Year 1A', status: 'present', bg: '#E6F1FB', fg: '#185FA5' },
 ];
 
 const studentListEl = document.getElementById('student-list');
@@ -97,7 +101,7 @@ students.forEach(s => {
 });
 
 
-/* ── Timetable data ── */
+/* ------------------------------------- Timetable data ------------------------------------- */
 const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
 
 const schedule = [
@@ -129,7 +133,7 @@ days.forEach((day, i) => {
 });
 
 
-/* ── Announcements data ── */
+/* ------------------------------------- Announcements data ------------------------------------- */
 const announcements = [
   { tag: 'urgent', label: 'Urgent', title: 'Year 4 trip consent forms due', sub: 'Deadline: Wed 9 April' },
   { tag: 'event', label: 'Event', title: 'Inter-house sports day', sub: 'Friday 11 April · School field' },
@@ -152,7 +156,7 @@ function renderAnnouncements() {
 
 renderAnnouncements();
 
-/* Post new announcement */
+/* ------------------------------------- Post new announcement ------------------------------------- */
 document.getElementById('post-btn').addEventListener('click', () => {
   const title = prompt('Announcement title:');
   if (!title) return;
